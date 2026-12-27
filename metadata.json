@@ -1,0 +1,6 @@
+{
+  "name": "Yaar Madadgar",
+  "description": "City companion for students, newcomers, workers, and visitors to discover rental rooms, hostels, tiffin services, nearby essentials, tourist places, budget matches, and AI trip itineraries.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
