@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import type {
   HostelListing,
   Language,
@@ -26,6 +26,7 @@ import {
   signOutOptional,
 } from "./services/firebase";
 import { Sidebar } from "./components/Sidebar";
+import { BrandLogo } from "./components/BrandLogo";
 import { DetailModal } from "./components/DetailModal";
 import { ReportModal } from "./components/ReportModal";
 import { CompareModal } from "./components/CompareModal";
@@ -62,6 +63,7 @@ function readJsonStorage<T>(key: string, fallback: T): T {
 export function App() {
   const [route, setRoute] = useState<NavRoute>("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [demoBannerDismissed, setDemoBannerDismissed] = useState(false);
 
   const [lang, setLang] = useState<Language>(() => {
     try {
@@ -247,7 +249,7 @@ export function App() {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Clean Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-4 px-4 h-14 bg-white/95 backdrop-blur border-b border-slate-200">
+        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-3 px-4 h-14 bg-white/95 backdrop-blur border-b border-slate-200/80">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
@@ -259,33 +261,44 @@ export function App() {
           <button
             type="button"
             onClick={() => handleNavigate("home")}
-            className="font-display text-lg font-extrabold tracking-tight whitespace-nowrap shrink-0"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565C0] rounded-lg"
           >
-            <span className="text-[#0F2942]">{t.brandPart1}</span>{" "}
-            <span className="text-[#1D63DC]">{t.brandPart2}</span>
+            <BrandLogo lang={lang} size="sm" />
           </button>
           <button
             type="button"
             onClick={() => setLang((prev) => (prev === "en" ? "hi" : "en"))}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F4F8FC] border border-[#DCEAF8] text-[#1D63DC] whitespace-nowrap shrink-0"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F0F7FF] border border-[#CFE4FC] text-[#1565C0] whitespace-nowrap shrink-0"
           >
             {lang === "en" ? "हिंदी" : "EN"}
           </button>
         </header>
 
-        {/* Honest Demo Data Disclaimer Bar */}
-        <div className="bg-[#F4F8FC] border-b border-[#DCEAF8] px-4 sm:px-8 py-2 text-xs text-slate-700">
-          <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span>{t.demoBanner}</span>
-            <button
-              type="button"
-              onClick={() => handleNavigate("about")}
-              className="text-[#1D63DC] font-semibold hover:underline whitespace-nowrap shrink-0"
-            >
-              {lang === "hi" ? "अधिक जानें" : "Learn more"}
-            </button>
+        {/* Sleek, Compact, Dismissible Demo Data Disclaimer Bar */}
+        {!demoBannerDismissed && (
+          <div className="bg-[#EEF6FB] border-b border-[#D6E7F5] px-4 sm:px-8 py-1.5 text-[11px] sm:text-xs text-slate-700">
+            <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                <span className="truncate">{t.demoBanner}</span>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate("about")}
+                  className="text-[#1565C0] font-semibold hover:underline whitespace-nowrap shrink-0"
+                >
+                  {lang === "hi" ? "अधिक जानें" : "Learn more"}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDemoBannerDismissed(true)}
+                aria-label={t.common.close}
+                className="p-1 rounded-md text-slate-500 hover:text-[#0F2942] hover:bg-white/70 transition-colors shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Main Content Viewport */}
         <main className="flex-1 px-4 sm:px-8 py-6 sm:py-8">

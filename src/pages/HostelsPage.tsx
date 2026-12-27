@@ -179,21 +179,24 @@ export function HostelsPage({
             return (
               <article
                 key={hostel.id}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-emerald-600/40 transition-colors"
+                className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:border-[#00897B]/40 hover:-translate-y-1 transition-all duration-200"
               >
-                <div className="relative h-44 bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
                   <AppImage
                     src={hostel.imageUrl}
                     visualKey={hostel.visualKey}
                     alt={hostel.name}
                     fallbackType="hostel"
-                    className="w-full h-full"
+                    className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                  <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[#00695C] px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm">
+                    {hostel.gender} · {hostel.sharingType}
+                  </span>
+                  <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
                     {t.common.demoData}
                   </span>
                 </div>
-                <div className="flex-1 flex flex-col p-4 space-y-3">
+                <div className="flex-1 flex flex-col p-4 sm:p-5 space-y-3">
                   <div className="space-y-1">
                     <div className="text-[11px] text-slate-500">
                       {isReported
@@ -206,20 +209,20 @@ export function HostelsPage({
                       {hostel.name}
                     </h3>
                     <p className="text-xs text-slate-600">
-                      {hostel.area}, {hostel.city} · {hostel.gender} · {hostel.sharingType}
+                      {hostel.area}, {hostel.city}
                     </p>
                   </div>
 
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div>
-                      <span className="text-xl font-bold font-mono tabular-nums text-[#0F2942]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-baseline gap-0.5 rounded-full bg-[#E6F7F5] border border-[#B2DFDB] px-3 py-1">
+                      <span className="text-base font-extrabold font-mono tabular-nums text-[#00695C]">
                         {formatINR(hostel.monthlyFee)}
                       </span>
-                      <span className="text-xs text-slate-500 ml-0.5">
+                      <span className="text-[11px] font-medium text-[#00695C]/80">
                         {t.common.perMonth}
                       </span>
-                    </div>
-                    <span className="text-[11px] font-medium text-emerald-700">
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#00897B]">
                       {hostel.mealsIncluded ? "Meals included" : "Meals separate"}
                     </span>
                   </div>

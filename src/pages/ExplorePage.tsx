@@ -388,16 +388,16 @@ export function ExplorePage({
                   onClick={() =>
                     focusOnMap(place.coordinates, `${place.area}, ${place.city}`, 15)
                   }
-                  className="text-left rounded-xl border border-slate-200 bg-white p-4 hover:border-[#1D63DC]/50 transition-colors space-y-1.5"
+                  className="text-left rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm hover:shadow-md hover:border-[#1565C0]/40 hover:-translate-y-0.5 transition-all duration-200 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span
-                      className="font-semibold"
+                      className="font-bold px-2 py-0.5 rounded-full bg-slate-100"
                       style={{ color: CATEGORY_COLORS[place.category] }}
                     >
                       {CATEGORY_LABELS[place.category]}
                     </span>
-                    <span className="font-mono tabular-nums font-medium text-slate-600">
+                    <span className="font-mono tabular-nums font-semibold text-[#1565C0] bg-[#EFF6FF] px-2 py-0.5 rounded-full">
                       ~{formatDistanceKm(distanceKm)}
                     </span>
                   </div>
@@ -444,26 +444,26 @@ export function ExplorePage({
                 return (
                   <article
                     key={tp.id}
-                    className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden"
+                    className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:border-[#1565C0]/40 hover:-translate-y-1 transition-all duration-200"
                   >
-                    <div className="relative h-44 bg-slate-100 overflow-hidden">
+                    <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
                       <AppImage
                         src={tp.imageUrl}
                         visualKey={tp.visualKey}
                         alt={tp.name}
                         fallbackType="place"
-                        className="w-full h-full"
+                        className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
                       />
-                      <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                      <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[#1565C0] px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm">
+                        {tp.category}
+                      </span>
+                      <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
                         {t.common.demoData}
                       </span>
                     </div>
-                    <div className="flex-1 flex flex-col p-4 space-y-2.5">
-                      <div className="text-[11px] text-slate-500">
-                        {tp.category}
-                      </div>
+                    <div className="flex-1 flex flex-col p-4 sm:p-5 space-y-2.5">
                       <h3 className="text-base font-bold text-[#0F2942]">{tp.name}</h3>
-                      <p className="text-xs font-medium text-[#1D63DC]">
+                      <p className="text-xs font-semibold text-[#00897B]">
                         {tp.city}, {tp.state}
                       </p>
                       <p className="text-xs text-slate-600 leading-relaxed flex-1">

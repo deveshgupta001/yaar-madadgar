@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { Language, NavRoute } from "../types";
 import { getTranslations } from "../i18n/translations";
+import { BrandLogo } from "./BrandLogo";
 
 interface SidebarProps {
   activeRoute: NavRoute;
@@ -59,10 +60,9 @@ export function Sidebar({
             onNavigate("home");
             onCloseMobile();
           }}
-          className="font-display text-xl font-extrabold tracking-tight whitespace-nowrap shrink-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63DC] rounded-md"
+          className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565C0] rounded-lg"
         >
-          <span className="text-[#0F2942]">{t.brandPart1}</span>{" "}
-          <span className="text-[#1D63DC]">{t.brandPart2}</span>
+          <BrandLogo lang={lang} size="md" />
         </button>
 
         <button

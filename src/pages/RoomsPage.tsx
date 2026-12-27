@@ -325,21 +325,24 @@ export function RoomsPage({
             return (
               <article
                 key={room.id}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-[#1D63DC]/40 transition-colors"
+                className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:border-[#1565C0]/40 hover:-translate-y-1 transition-all duration-200"
               >
-                <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
                   <AppImage
                     src={room.imageUrl}
                     visualKey={room.visualKey}
                     alt={room.title}
                     fallbackType="room"
-                    className="w-full h-full"
+                    className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                  <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[#1565C0] px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm">
+                    {room.roomType}
+                  </span>
+                  <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-full text-[10px] font-semibold">
                     {t.common.demoData}
                   </span>
                 </div>
-                <div className="flex-1 flex flex-col p-4 space-y-3">
+                <div className="flex-1 flex flex-col p-4 sm:p-5 space-y-3">
                   <div className="space-y-1">
                     <div className="text-[11px] text-slate-500">
                       {isReported
@@ -352,20 +355,20 @@ export function RoomsPage({
                       {room.title}
                     </h3>
                     <p className="text-xs text-slate-600">
-                      {room.area}, {room.city} · {room.roomType} · {room.furnishing}
+                      {room.area}, {room.city} · {room.furnishing}
                     </p>
                   </div>
 
-                  <div className="flex items-baseline justify-between gap-2 pt-1">
-                    <div>
-                      <span className="text-xl font-bold font-mono tabular-nums text-[#0F2942]">
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="inline-flex items-baseline gap-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1">
+                      <span className="text-base font-extrabold font-mono tabular-nums text-[#1565C0]">
                         {formatINR(room.monthlyRent)}
                       </span>
-                      <span className="text-xs text-slate-500 ml-0.5">
+                      <span className="text-[11px] font-medium text-[#1565C0]/80">
                         {t.common.perMonth}
                       </span>
-                    </div>
-                    <span className="text-[11px] text-slate-500">
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500">
                       {t.common.availabilityLabels[room.availability]}
                     </span>
                   </div>

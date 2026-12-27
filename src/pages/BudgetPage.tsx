@@ -229,7 +229,7 @@ export function BudgetPage({
                 {results.combos.map(({ room, tiffin, totalCost, remaining, distanceKm }) => (
                   <div
                     key={`${room.id}-${tiffin.id}`}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 flex flex-col justify-between"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm hover:shadow-md hover:border-[#1565C0]/40 hover:-translate-y-0.5 transition-all duration-200 space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-2">
                       <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-slate-100">
@@ -311,7 +311,7 @@ export function BudgetPage({
                     key={hostel.id}
                     type="button"
                     onClick={() => onInspectHostel(hostel)}
-                    className="text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-600/40 transition-colors space-y-2.5"
+                    className="text-left rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm hover:shadow-md hover:border-[#00897B]/40 hover:-translate-y-0.5 transition-all duration-200 space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
